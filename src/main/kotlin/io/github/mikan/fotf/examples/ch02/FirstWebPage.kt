@@ -1,0 +1,24 @@
+package io.github.mikan.fotf.examples.ch02
+
+import org.http4k.core.HttpHandler
+import org.http4k.core.Response
+import org.http4k.core.Status
+import org.http4k.server.Jetty
+import org.http4k.server.asServer
+
+/** p50 2.2.3 スパイク: 最初の Web ページ */
+val htmlPage = """
+    <html>
+    <body>
+    <h1 style="text-align: center; font-size: 3em;">
+        Hello Functional World!
+    </h1>
+    </body>
+    </html>
+""".trimIndent()
+
+val handler: HttpHandler = { Response(Status.OK).body(htmlPage) }
+
+fun main() {
+    handler.asServer(Jetty(8080)).start()
+}
