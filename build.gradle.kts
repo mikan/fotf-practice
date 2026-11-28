@@ -1,9 +1,14 @@
 plugins {
     kotlin("jvm") version "2.4.20"
+    application
 }
 
 group = "io.github.mikan"
 version = "1.0-SNAPSHOT"
+
+application {
+    mainClass = "io.github.mikan.fotf.zettai.MainKt"
+}
 
 repositories {
     mavenCentral()
