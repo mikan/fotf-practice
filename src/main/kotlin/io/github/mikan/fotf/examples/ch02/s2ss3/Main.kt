@@ -1,4 +1,4 @@
-package io.github.mikan.fotf.examples.ch02
+package io.github.mikan.fotf.examples.ch02.s2ss3
 
 import org.http4k.core.HttpHandler
 import org.http4k.core.Response
