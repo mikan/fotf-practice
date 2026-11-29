@@ -28,3 +28,15 @@ fun showList(req: Request): Response {
     """.trimIndent()
     return Response(Status.OK).body(htmlPage)
 }
+
+/** p59 2.4.1 関数を組み合わせる */
+fun extractListData(request: Request): Pair<User, ListName> = TODO()
+fun fetchListContent(listId: Pair<User, ListName>): ToDoList = TODO()
+fun renderHtml(list: ToDoList): HtmlPage = TODO()
+fun createResponse(html: HtmlPage): Response = TODO()
+fun getToDoList(request: Request): Response =
+    request
+        .let(::extractListData)
+        .let(::fetchListContent)
+        .let(::renderHtml)
+        .let(::createResponse)
